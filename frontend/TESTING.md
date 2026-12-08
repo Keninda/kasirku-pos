@@ -1,6 +1,6 @@
 # Lisensi
 
-Proyek ini dibuat untuk memenuhi tugas Project Capstone. Hak Cipta © 2026 Kelompok 03 KasirKu.
+Proyek ini dibuat untuk memenuhi tugas Project Capstone. Hak Cipta © 2026 Kelompok 02 KasirKu.
 
 # Laporan Pengujian Sistem (Blackbox Testing)
 
