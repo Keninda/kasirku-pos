@@ -10,7 +10,9 @@
 </head>
 <body>
 
-    <!-- LOGIN SCREEN -->
+    <!-- ========================================== -->
+    <!-- 1. LOGIN SCREEN -->
+    <!-- ========================================== -->
     <div id="login-screen">
         <div class="login-container">
             <div class="login-left">
@@ -64,7 +66,9 @@
         </div>
     </div>
 
-    <!-- DASHBOARD UTAMA -->
+    <!-- ========================================== -->
+    <!-- 2. DASHBOARD UTAMA -->
+    <!-- ========================================== -->
     <div id="main-dashboard">
         <nav class="navbar">
             <div class="logo"><i class="fas fa-cash-register"></i> KasirKu</div>
@@ -82,23 +86,33 @@
             </div>
         </nav>
 
+        <!-- VIEW: DASHBOARD -->
         <div id="view-dashboard" class="content-area active">
-       
-            
-            <!-- VIEW: LAPORAN -->
-<div id="view-reports" class="content-area">
-    <div class="table-container">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-            <h2 style="color:#1e293b">Laporan Penjualan</h2>
-            
-            <!-- Tombol Filter -->
-            <div style="display:flex; gap:10px;">
-                <button class="btn-animated" style="padding:8px 15px; border-radius:8px; border:none; background:#3b82f6; color:white; cursor:pointer;" onclick="loadReports('harian')">Harian</button>
-                <button class="btn-animated" style="padding:8px 15px; border-radius:8px; border:none; background:#8b5cf6; color:white; cursor:pointer;" onclick="loadReports('bulanan')">Bulanan</button>
-                <button class="btn-animated" style="padding:8px 15px; border-radius:8px; border:none; background:#10b981; color:white; cursor:pointer;" onclick="loadReports('tahunan')">Tahunan</button>
+            <h2 style="margin-bottom:20px;color:#1e293b">Ringkasan Hari Ini</h2>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-header"><span>Total Pendapatan</span><i class="fas fa-money-bill-wave"></i></div><div class="stat-value">Rp 4.250.000</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> 12%</div></div>
+                <div class="stat-card"><div class="stat-header"><span>Transaksi</span><i class="fas fa-receipt"></i></div><div class="stat-value">142</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> 8%</div></div>
+                <div class="stat-card"><div class="stat-header"><span>Produk Terjual</span><i class="fas fa-box-open"></i></div><div class="stat-value">356</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> 15%</div></div>
+                <div class="stat-card"><div class="stat-header"><span>Pelanggan</span><i class="fas fa-users"></i></div><div class="stat-value">89</div><div class="stat-trend down"><i class="fas fa-arrow-down"></i> 2%</div></div>
             </div>
         </div>
 
+        <!-- VIEW: LAPORAN (SEJAJAR DENGAN DASHBOARD) -->
+<div id="view-reports" class="content-area">
+    <div class="table-container">
+        
+        <!-- TAMBAHKAN POSITION & Z-INDEX DI SINI -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; position: relative; z-index: 9999;">
+            <h2 style="color:#1e293b">Laporan Penjualan</h2>
+            
+            <div style="display:flex; gap:10px;">
+                <!-- TAMBAHKAN TYPE="BUTTON" PADA TOMBOL -->
+                <button type="button" class="btn-animated" style="padding:8px 15px; border-radius:8px; border:none; background:#3b82f6; color:white; cursor:pointer;" onclick="loadReports('harian')">Harian</button>
+                <button type="button" class="btn-animated" style="padding:8px 15px; border-radius:8px; border:none; background:#8b5cf6; color:white; cursor:pointer;" onclick="loadReports('bulanan')">Bulanan</button>
+                <button type="button" class="btn-animated" style="padding:8px 15px; border-radius:8px; border:none; background:#10b981; color:white; cursor:pointer;" onclick="loadReports('tahunan')">Tahunan</button>
+            </div>
+        </div>
+        
         <table>
             <thead>
                 <tr>
@@ -109,35 +123,12 @@
                     <th>Aksi</th>
                 </tr>
             </thead>
-            <tbody id="report-table-body">
-                <!-- Data dari JS -->
-            </tbody>
+            <tbody id="report-table-body"></tbody>
         </table>
     </div>
 </div>
 
-<!-- MODAL: DETAIL TRANSAKSI -->
-<div class="modal-overlay" id="detail-modal">
-    <div class="modal-box">
-        <h2><i class="fas fa-receipt"></i> Rincian Transaksi</h2>
-        <table style="margin-bottom:20px;">
-            <thead><tr><th>Produk</th><th>Qty</th><th>Subtotal</th></tr></thead>
-            <tbody id="detail-table-body"></tbody>
-        </table>
-        <div class="modal-actions">
-            <button class="btn-cancel btn-animated" onclick="closeDetail()">Tutup</button>
-        </div>
-    </div>
-</div>
-            <h2 style="margin-bottom:20px;color:#1e293b">Ringkasan Hari Ini</h2>
-            <div class="stats-grid">
-                <div class="stat-card"><div class="stat-header"><span>Total Pendapatan</span><i class="fas fa-money-bill-wave"></i></div><div class="stat-value">Rp 4.250.000</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> 12%</div></div>
-                <div class="stat-card"><div class="stat-header"><span>Transaksi</span><i class="fas fa-receipt"></i></div><div class="stat-value">142</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> 8%</div></div>
-                <div class="stat-card"><div class="stat-header"><span>Produk Terjual</span><i class="fas fa-box-open"></i></div><div class="stat-value">356</div><div class="stat-trend"><i class="fas fa-arrow-up"></i> 15%</div></div>
-                <div class="stat-card"><div class="stat-header"><span>Pelanggan</span><i class="fas fa-users"></i></div><div class="stat-value">89</div><div class="stat-trend down"><i class="fas fa-arrow-down"></i> 2%</div></div>
-            </div>
-        </div>
-
+        <!-- VIEW: KASIR POS -->
         <div id="view-pos" class="content-area">
             <div class="pos-layout">
                 <div class="product-grid" id="product-grid"></div>
@@ -157,6 +148,7 @@
             </div>
         </div>
 
+        <!-- VIEW: PRODUK -->
         <div id="view-products" class="content-area">
             <div class="table-container">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
@@ -170,6 +162,7 @@
             </div>
         </div>
 
+        <!-- VIEW: PENGGUNA -->
         <div id="view-users" class="content-area">
             <div class="table-container">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
@@ -184,13 +177,13 @@
                 </table>
             </div>
         </div>
-    </div>
+    </div> <!-- TUTUP main-dashboard -->
 
     <!-- ========================================== -->
-    <!-- MODALS -->
+    <!-- 3. MODALS (DILETAKKAN DI LUAR MAIN-DASHBOARD) -->
     <!-- ========================================== -->
     
-    <!-- 1. Modal Tambah Produk -->
+    <!-- Modal Tambah Produk -->
     <div class="modal-overlay" id="add-product-modal">
         <div class="modal-box">
             <h2><i class="fas fa-box-open"></i> Tambah Produk Baru</h2>
@@ -206,7 +199,7 @@
         </div>
     </div>
 
-    <!-- 2. Modal Tambah Pengguna -->
+    <!-- Modal Tambah Pengguna -->
     <div class="modal-overlay" id="add-user-modal">
         <div class="modal-box">
             <h2><i class="fas fa-user-plus"></i> Tambah Pengguna Baru</h2>
@@ -220,7 +213,7 @@
         </div>
     </div>
 
-    <!-- 3. Modal Pembayaran -->
+    <!-- Modal Pembayaran -->
     <div class="modal-overlay" id="payment-modal">
         <div class="modal-box">
             <h2><i class="fas fa-credit-card"></i> Pembayaran</h2>
@@ -236,7 +229,7 @@
         </div>
     </div>
 
-    <!-- 4. Modal Rincian Transaksi (Laporan) - INI YANG DIPERBAIKI -->
+    <!-- Modal Rincian Transaksi (Laporan) -->
     <div class="modal-overlay" id="detail-modal">
         <div class="modal-box">
             <h2><i class="fas fa-receipt"></i> Rincian Transaksi</h2>
@@ -248,9 +241,7 @@
                         <th style="text-align:right; padding:10px; background:#f8fafc; border-bottom:1px solid #e2e8f0;">Subtotal</th>
                     </tr>
                 </thead>
-                <tbody id="detail-table-body">
-                    <!-- Data akan diisi oleh JavaScript -->
-                </tbody>
+                <tbody id="detail-table-body"></tbody>
             </table>
             <div class="modal-actions">
                 <button class="btn-cancel btn-animated" onclick="closeDetail()">Tutup</button>
@@ -258,16 +249,31 @@
         </div>
     </div>
 
-    <!-- 5. Struk / Invoice -->
+    <!-- Struk / Invoice -->
     <div class="invoice-overlay" id="invoice-overlay">
         <div class="receipt-wrapper">
             <div class="receipt" id="receipt-content">
-                <div class="receipt-header"><h2>KASIRKU</h2><p>Jl. Raya Sumber Rejeki No. 123<br/>Denpasar, Bali</p></div>
-                <div class="receipt-meta" id="receipt-meta"></div>
-                <div class="receipt-items" id="receipt-items"></div>
-                <div class="receipt-totals" id="receipt-totals"></div>
-                <div class="receipt-footer"><strong>Terima Kasih!</strong></div>
-            </div>
+    <div class="receipt-header">
+        <h2>KASIRKU</h2>
+        <p>Jl. Raya Sumber Rejeki No. 123<br/>
+           Denpasar, Bali<br/>
+           Telp: 0812-3456-7890</p>
+    </div>
+    
+    <div class="receipt-meta" id="receipt-meta"></div>
+    
+    <div class="receipt-items" id="receipt-items"></div>
+    
+    <div class="receipt-totals" id="receipt-totals"></div>
+    
+    <div class="receipt-footer">
+        <strong>Terima Kasih!</strong>
+        Barang yang sudah dibeli tidak dapat<br/>dikembalikan atau ditukar.
+        <div class="receipt-barcode">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+</div
             <div class="receipt-actions">
                 <button class="btn-close-invoice btn-animated" onclick="closeInvoice()"><i class="fas fa-times"></i> Tutup</button>
                 <button class="btn-print btn-animated" onclick="printInvoice()"><i class="fas fa-print"></i> Cetak Struk</button>
@@ -275,13 +281,10 @@
         </div>
     </div>
 
-    <!-- 6. Toast Notification -->
+    <!-- Toast Notification -->
     <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">Berhasil!</span></div>
 
-    <!-- ========================================== -->
-    <!-- JAVASCRIPT (WAJIB PALING BAWAH) -->
-    <!-- ========================================== -->
+    <!-- JAVASCRIPT -->
     <script src="js/app.js"></script>
-
 </body>
 </html>

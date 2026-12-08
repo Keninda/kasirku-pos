@@ -196,12 +196,22 @@ function renderUsersTable() {
 // ==========================================
 // 6. NAVIGASI & MODAL
 // ==========================================
-function switchView(viewName, el) {
+  function switchView(viewName, el) {
   document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
   if (el) el.classList.add('active');
-  document.querySelectorAll('.content-area').forEach(area => area.classList.remove('active'));
-  document.getElementById(`view-${viewName}`).classList.add('active');
   
+  // Menyembunyikan semua halaman
+  document.querySelectorAll('.content-area').forEach(area => area.classList.remove('active'));
+  
+  // Memunculkan halaman yang dipilih
+  const targetView = document.getElementById(`view-${viewName}`);
+  if(targetView) {
+      targetView.classList.add('active');
+  } else {
+      console.error("Halaman tidak ditemukan: view-" + viewName);
+  }
+
+  // Memuat data laporan jika menu laporan diklik
   if (viewName === 'reports') {
     loadReports('harian');
   }
@@ -339,16 +349,30 @@ async function confirmPayment() {
 }
 
 function renderInvoice(trx) {
+  // Bagian Info Transaksi (Dinamis mengikuti kasir yang login)
   document.getElementById('receipt-meta').innerHTML = `
-    <span>No</span><span>${trx.id}</span><span>Kasir</span><span>${trx.cashier}</span>
+    <span>No. Transaksi</span><span>${trx.id}</span>
+    <span>Tanggal</span><span>${trx.date.toLocaleDateString('id-ID')} ${trx.date.toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'})}</span>
+    <span>Kasir</span><span>${trx.cashier}</span>
+    <span>Metode</span><span>${trx.method.toUpperCase()}</span>
   `;
+
+  // Daftar Barang
   document.getElementById('receipt-items').innerHTML = trx.items.map(item => `
-    <div class="receipt-item"><span>${item.name}</span><span>${item.qty}x</span><span>${(item.price * item.qty).toLocaleString('id-ID')}</span></div>
+    <div class="receipt-item">
+      <span class="receipt-item-name">${item.name}</span>
+      <span class="receipt-item-qty">${item.qty}x</span>
+      <span class="receipt-item-price">${(item.price * item.qty).toLocaleString('id-ID')}</span>
+    </div>
   `).join('');
+
+  // Total Harga
   document.getElementById('receipt-totals').innerHTML = `
-    <div><span>Total</span><span>Rp ${trx.total.toLocaleString('id-ID')}</span></div>
-    <div><span>Bayar</span><span>Rp ${trx.paid.toLocaleString('id-ID')}</span></div>
-    <div class="grand"><span>Kembali</span><span>Rp ${trx.change.toLocaleString('id-ID')}</span></div>
+    <div><span>Subtotal</span><span>Rp ${trx.subtotal.toLocaleString('id-ID')}</span></div>
+    <div><span>Pajak (11%)</span><span>Rp ${trx.tax.toLocaleString('id-ID')}</span></div>
+    <div class="grand"><span>TOTAL</span><span>Rp ${trx.total.toLocaleString('id-ID')}</span></div>
+    <div><span>Tunai</span><span>Rp ${trx.paid.toLocaleString('id-ID')}</span></div>
+    <div><span>Kembali</span><span>Rp ${trx.change.toLocaleString('id-ID')}</span></div>
   `;
 }
 

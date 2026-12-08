@@ -219,9 +219,34 @@ tr:last-child td { border-bottom: none; }
 .receipt-totals { font-size: .75rem; margin-bottom: 10px; }
 .receipt-totals div { display: flex; justify-content: space-between; margin-bottom: 4px; }
 .receipt-totals .grand { font-size: .95rem; font-weight: 700; border-top: 1px dashed #94a3b8; padding-top: 8px; margin-top: 6px; }
-.receipt-footer { text-align: center; font-size: .7rem; color: #64748b; border-top: 1px dashed #94a3b8; padding-top: 10px; margin-top: 6px; }
-.receipt-footer strong { display: block; color: #1e293b; margin-bottom: 4px; font-size: .8rem; }
-.receipt-barcode { display: flex; justify-content: center; gap: 1px; margin-top: 8px; height: 30px; }
+.receipt-footer { 
+    text-align: center; 
+    font-size: .7rem; 
+    color: #64748b; 
+    border-top: 1px dashed #94a3b8; 
+    padding-top: 10px; 
+    margin-top: 10px; 
+}
+.receipt-footer strong { 
+    display: block; 
+    color: #1e293b; 
+    margin-bottom: 4px; 
+    font-size: .8rem; 
+}
+.receipt-barcode { 
+    display: flex; 
+    justify-content: center; 
+    gap: 2px; 
+    margin-top: 15px; 
+    height: 30px; 
+}
+.receipt-barcode span { 
+    background: #1e293b; 
+    width: 2px; 
+    display: block;
+}
+.receipt-barcode span:nth-child(3n) { width: 3px; }
+.receipt-barcode span:nth-child(4n) { width: 1px; height: 80%; margin-top: auto; }
 .receipt-barcode span { background: #1e293b; width: 2px; }
 .receipt-barcode span:nth-child(3n) { width: 3px; height: 100%; }
 .receipt-barcode span:nth-child(4n) { width: 1px; height: 80%; }
